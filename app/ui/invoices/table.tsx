@@ -1,8 +1,9 @@
+import { headers } from 'next/headers';
 import Image from 'next/image';
 import { UpdateInvoice, DeleteInvoice } from '@/app/ui/invoices/buttons';
 import InvoiceStatus from '@/app/ui/invoices/status';
 import { formatDateToLocal, formatCurrency } from '@/app/lib/utils';
-import { fetchFilteredInvoices } from '@/app/lib/data';
+import type { InvoicesTable } from '@/app/lib/definitions';
 
 export default async function InvoicesTable({
   query,
@@ -11,7 +12,13 @@ export default async function InvoicesTable({
   query: string;
   currentPage: number;
 }) {
-  const invoices = await fetchFilteredInvoices(query, currentPage);
+
+  const headersList = await headers();
+  const host = headersList.get('host') || 'localhost:3000';
+  const protocol = headersList.get('x-forwarded-proto') || 'http';
+  const baseUrl = `${protocol}://${host}`;
+  const response = await fetch(`${baseUrl}/api/invoices?query=${query}&page=${currentPage}`);
+  const invoices: InvoicesTable[] = await response.json();
 
   return (
     <div className="mt-6 flow-root">
