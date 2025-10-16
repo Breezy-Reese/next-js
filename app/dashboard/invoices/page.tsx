@@ -6,6 +6,11 @@ import { CreateInvoice } from '@/app/ui/invoices/buttons'
 import { lusitana } from '@/app/ui/fonts'
 import { InvoicesTableSkeleton } from '@/app/ui/skeletons'
 import { fetchInvoicesPages } from '@/app/lib/data'
+import { Metadata } from 'next';
+ 
+export const metadata: Metadata = {
+  title: 'Invoices | Acme Dashboard',
+};
 
 async function InvoicesSection({
   searchParams,
@@ -34,7 +39,9 @@ async function InvoicesSection({
 export default function Page({
   searchParams,
 }: {
-  searchParams?: Promise<{ query?: string; page?: string }>
+  searchParams?: Promise<{ query?: string;
+     page?: string
+    }>
 }) {
   return (
     <div className="w-full">
